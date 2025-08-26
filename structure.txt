@@ -1,0 +1,99 @@
+src/
+├── components/
+│   ├── ContainerManager/
+│   │   ├── ContainerManager.jsx 
+│   │   ├── index.js 
+│   │   └── ContainerManager.module.css
+│   ├── HomeContainer/
+│   │   ├── HomeContainer.jsx 
+│   │   ├── index.js 
+│   │   └── HomeContainer.module.css
+│   ├── Navigation/
+│   │   ├── Navigation.jsx 
+│   │   ├── index.js 
+│   │   └── Navigation.module.css
+│   │
+│   ├── PagesContainer/
+│   │   ├── PagesContainer.jsx 
+│   │   ├── index.js 
+│   │   └── PagesContainer.module.css
+│   │
+│   ├── UI/
+│   │   ├── AnimatedLine/
+│   │   │   ├── AnimatedLine.jsx
+│   │   │   ├── index.js
+│   │   │   └── AnimatedLine.module.css
+│   │   ├── GlassSurface/
+│   │   │   ├── GlassSurface.jsx
+│   │   │   └── GlassSurface.module.css
+│   │   ├── LazyImage/
+│   │   │   ├── LazyImage.jsx
+│   │   │   └── LazyImage.module.css
+│   │   ├── MemoizedGlassSurface/
+│   │   │   ├── MemoizedGlassSurface.jsx
+│   │   │   └── index.js
+│   │   ├── GlassCard/
+│   │   │   ├── GlassCard.jsx
+│   │   │   └── GlassCard.module.css
+│   │   └── CircularText/
+│   │       ├── CircularText.jsx
+│   │       └── CircularText.module.css
+│   │
+│   └── Portal/
+│       ├── DocumentPortal.jsx (PIP-like document viewer)
+│       └── DocumentPortal.module.css
+│
+├── sections/
+│   ├── Hero/
+│   │   ├── Hero.jsx 
+│   │   └── Hero.module.css
+│   │
+│   ├── Skills/
+│   │   ├── Skills.jsx 
+│   │   └── Skills.module.css
+│   │
+│   ├── Vision/
+│   │   ├── Vision.jsx 
+│   │   └── Vision.module.css
+│   │
+│   └── Contact/
+│       ├── Contact.jsx
+│       └── Contact.module.css
+│
+├── pages/
+│   ├── Projects/
+│   │   ├── ProjectsPage.jsx
+│   │   ├── ProjectsPage.module.css
+│   │   ├── components/
+│   │   │   ├── InteractiveDemo/
+│   │   │   │   ├── InteractiveDemo.jsx (carousel effect)
+│   │   │   │   └── InteractiveDemo.module.css
+│   │   │   └── LiveViewProjects/
+│   │   │       ├── LiveViewProjects.jsx
+│   │   │       └── LiveViewProjects.module.css
+│   │   └── DemoPreview/
+│   │       ├── DemoPreview.jsx (opens inside main container)
+│   │       └── DemoPreview.module.css
+│   │
+│   └── Resume/
+│       ├── ResumePage.jsx (with document portal trigger)
+│       └── ResumePage.module.css
+│
+├── hooks/
+│   ├── useHorizontalScroll.js
+│   ├── useGlassEffect.js
+│   ├── index.js
+│   ├── useInView.js
+│   └── usePortal.js
+│
+├── utils/
+│   ├── animations.js
+│   ├── domUtils.js
+│   ├── index.js
+│   └── constants.js
+│
+├── Content/
+├── App.jsx
+├── App.css
+├── main.jsx
+└── index.css

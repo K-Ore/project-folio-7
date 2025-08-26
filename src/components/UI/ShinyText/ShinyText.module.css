@@ -1,0 +1,300 @@
+.shinyText {
+  color: var(--text-color, #b5b5b5a4);
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 40%,
+    var(--shimmer-color, rgba(255, 255, 255, 0.8)) 50%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  display: inline-block;
+  animation: shine var(--animation-duration, 5s) linear infinite;
+  animation-direction: var(--direction, normal);
+  will-change: background-position;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.shinyText.disabled {
+  animation: none;
+  background: none;
+  color: var(--text-color, #b5b5b5a4);
+}
+
+/* Intensity variants */
+.shinyText.subtle {
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0) 55%
+  );
+}
+
+.shinyText.strong {
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 35%,
+    rgba(255, 255, 255, 1) 50%,
+    rgba(255, 255, 255, 0) 65%
+  );
+  background-size: 300% 100%;
+}
+
+.shinyText.extreme {
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 25%,
+    rgba(255, 255, 255, 1) 35%,
+    rgba(255, 255, 255, 1.2) 50%,
+    rgba(255, 255, 255, 1) 65%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  background-size: 400% 100%;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+/* Glow effect */
+.shinyText.glow {
+  text-shadow: 
+    0 0 4px rgba(255, 255, 255, 0.3),
+    0 0 8px rgba(255, 255, 255, 0.2),
+    0 0 12px rgba(255, 255, 255, 0.1);
+}
+
+.shinyText.glow.strong {
+  text-shadow: 
+    0 0 6px rgba(255, 255, 255, 0.5),
+    0 0 12px rgba(255, 255, 255, 0.3),
+    0 0 18px rgba(255, 255, 255, 0.2),
+    0 0 24px rgba(255, 255, 255, 0.1);
+}
+
+.shinyText.glow.extreme {
+  text-shadow: 
+    0 0 8px rgba(255, 255, 255, 0.7),
+    0 0 16px rgba(255, 255, 255, 0.5),
+    0 0 24px rgba(255, 255, 255, 0.3),
+    0 0 32px rgba(255, 255, 255, 0.2),
+    0 0 40px rgba(255, 255, 255, 0.1);
+}
+
+/* Pause on hover */
+.shinyText.pauseOnHover:hover {
+  animation-play-state: paused;
+}
+
+/* Hover effects */
+.shinyText:not(.disabled):hover {
+  background-size: 250% 100%;
+  animation-duration: calc(var(--animation-duration, 5s) * 0.7);
+}
+
+.shinyText.strong:hover {
+  background-size: 350% 100%;
+}
+
+.shinyText.extreme:hover {
+  background-size: 450% 100%;
+}
+
+/* Main shine animation */
+@keyframes shine {
+  0% {
+    background-position: 100%;
+  }
+  100% {
+    background-position: -100%;
+  }
+}
+
+/* Alternative animations for variety */
+@keyframes shineReverse {
+  0% {
+    background-position: -100%;
+  }
+  100% {
+    background-position: 100%;
+  }
+}
+
+@keyframes shinePulse {
+  0%, 100% {
+    background-position: 100%;
+    opacity: 1;
+  }
+  50% {
+    background-position: -100%;
+    opacity: 0.8;
+  }
+}
+
+@keyframes shineGlow {
+  0% {
+    background-position: 100%;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.1);
+  }
+  50% {
+    background-position: 0%;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+  }
+  100% {
+    background-position: -100%;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Alternative animation classes */
+.shinyText.reverse {
+  animation-name: shineReverse;
+}
+
+.shinyText.pulse {
+  animation-name: shinePulse;
+}
+
+.shinyText.glowEffect {
+  animation-name: shineGlow;
+}
+
+/* Focus states for accessibility */
+.shinyText:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Responsive optimizations */
+@media (max-width: 768px) {
+  .shinyText {
+    background-size: 150% 100%;
+  }
+
+  .shinyText.strong {
+    background-size: 200% 100%;
+  }
+
+  .shinyText.extreme {
+    background-size: 250% 100%;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.2);
+  }
+}
+
+@media (max-width: 480px) {
+  .shinyText.extreme {
+    background-size: 200% 100%;
+    text-shadow: none;
+  }
+
+  .shinyText.glow.extreme {
+    text-shadow: 
+      0 0 4px rgba(255, 255, 255, 0.3),
+      0 0 8px rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .shinyText {
+    animation: none !important;
+    background: none !important;
+    color: var(--text-color, #b5b5b5a4) !important;
+    text-shadow: none !important;
+  }
+
+  .shinyText.glow {
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.2) !important;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .shinyText {
+    color: #ffffff !important;
+    text-shadow: 1px 1px 2px #000000;
+  }
+
+  .shinyText.disabled {
+    color: #cccccc !important;
+  }
+
+  .shinyText:not(.disabled) {
+    background: linear-gradient(
+      120deg,
+      transparent 40%,
+      #ffffff 50%,
+      transparent 60%
+    );
+  }
+}
+
+/* Dark theme adjustments */
+@media (prefers-color-scheme: dark) {
+  .shinyText {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .shinyText.subtle {
+    background: linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0) 45%,
+      rgba(255, 255, 255, 0.5) 50%,
+      rgba(255, 255, 255, 0) 55%
+    );
+  }
+}
+
+/* Light theme adjustments */
+@media (prefers-color-scheme: light) {
+  .shinyText {
+    color: rgba(0, 0, 0, 0.7);
+  }
+
+  .shinyText:not(.disabled) {
+    background: linear-gradient(
+      120deg,
+      rgba(0, 0, 0, 0) 40%,
+      rgba(0, 0, 0, 0.8) 50%,
+      rgba(0, 0, 0, 0) 60%
+    );
+  }
+
+  .shinyText.glow {
+    text-shadow: 
+      0 0 4px rgba(0, 0, 0, 0.2),
+      0 0 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Print styles */
+@media print {
+  .shinyText {
+    animation: none !important;
+    background: none !important;
+    color: black !important;
+    text-shadow: none !important;
+  }
+}
+
+/* Performance optimizations */
+.shinyText {
+  contain: layout style;
+  font-display: swap;
+}
+
+/* Webkit specific optimizations */
+@supports (-webkit-background-clip: text) {
+  .shinyText {
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-rendering: optimizeLegibility;
+  }
+}
+
+/* Firefox specific optimizations */
+@-moz-document url-prefix() {
+  .shinyText {
+    -moz-osx-font-smoothing: grayscale;
+  }
+}

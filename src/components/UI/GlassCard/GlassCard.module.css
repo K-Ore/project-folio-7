@@ -1,0 +1,440 @@
+/* Base glass card styles */
+.glassCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  isolation: isolate;
+}
+
+.glassCardContent {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Variant styles */
+.glassCardDefault {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 8px 32px rgba(31, 38, 135, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.glassCardPrimary {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px) saturate(200%);
+  -webkit-backdrop-filter: blur(16px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 12px 40px rgba(31, 38, 135, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glassCardSecondary {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 
+    0 6px 24px rgba(31, 38, 135, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.glassCardAccent {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px) saturate(190%) brightness(110%);
+  -webkit-backdrop-filter: blur(14px) saturate(190%) brightness(110%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 
+    0 10px 36px rgba(31, 38, 135, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+.glassCardMinimal {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px) saturate(150%);
+  -webkit-backdrop-filter: blur(8px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 16px rgba(31, 38, 135, 0.08);
+}
+
+.glassCardBold {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px) saturate(220%) brightness(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(220%) brightness(120%);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 
+    0 16px 48px rgba(31, 38, 135, 0.25),
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2px 0 rgba(255, 255, 255, 0.2),
+    0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+/* Padding variants */
+.paddingNone {
+  padding: 0;
+}
+
+.paddingSmall {
+  padding: 0.75rem;
+}
+
+.paddingDefault {
+  padding: 1.25rem;
+}
+
+.paddingLarge {
+  padding: 2rem;
+}
+
+.paddingXLarge {
+  padding: 2.5rem;
+}
+
+/* Border radius variants */
+.radiusNone {
+  border-radius: 0;
+}
+
+.radiusSmall {
+  border-radius: 0.375rem;
+}
+
+.radiusDefault {
+  border-radius: 1rem;
+}
+
+.radiusLarge {
+  border-radius: 1.5rem;
+}
+
+.radiusXLarge {
+  border-radius: 2rem;
+}
+
+.radiusFull {
+  border-radius: 9999px;
+}
+
+/* Backdrop variants */
+.backdropLight {
+  backdrop-filter: blur(8px) saturate(140%) brightness(115%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%) brightness(115%);
+}
+
+.backdropDefault {
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+}
+
+.backdropDark {
+  backdrop-filter: blur(16px) saturate(120%) brightness(90%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%) brightness(90%);
+}
+
+.backdropHeavy {
+  backdrop-filter: blur(24px) saturate(200%) brightness(110%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%) brightness(110%);
+}
+
+/* Shadow variants */
+.shadowNone {
+  box-shadow: none;
+}
+
+.shadowSmall {
+  box-shadow: 
+    0 2px 8px rgba(31, 38, 135, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.shadowDefault {
+  box-shadow: 
+    0 8px 32px rgba(31, 38, 135, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.shadowLarge {
+  box-shadow: 
+    0 12px 40px rgba(31, 38, 135, 0.2),
+    0 4px 16px rgba(31, 38, 135, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.shadowXLarge {
+  box-shadow: 
+    0 20px 56px rgba(31, 38, 135, 0.25),
+    0 8px 24px rgba(31, 38, 135, 0.15),
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Interactive states */
+.glassCardHover:hover {
+  transform: translateY(-2px) scale(1.02) translateZ(0);
+  box-shadow: 
+    0 16px 48px rgba(31, 38, 135, 0.2),
+    0 8px 24px rgba(31, 38, 135, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.glassCardClickable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.glassCardClickable:active {
+  transform: translateY(0) scale(0.98) translateZ(0);
+}
+
+.glassCardInteractive {
+  position: relative;
+  overflow: hidden;
+}
+
+.glassCardInteractive::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.1) 50%, 
+    transparent 100%
+  );
+  transition: left 0.6s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glassCardInteractive:hover::before {
+  left: 100%;
+}
+
+/* Glow effect */
+.glassCardGlow {
+  position: relative;
+}
+
+.glassCardGlow::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.1)
+  );
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  filter: blur(8px);
+}
+
+.glassCardGlow:hover::after {
+  opacity: 1;
+}
+
+.glowEffect {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.1) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.glassCardGlow:hover .glowEffect {
+  opacity: 1;
+}
+
+.rippleEffect {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+/* Focus states for accessibility */
+.glassCard:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+}
+
+.glassCardClickable:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 2px;
+}
+
+/* Dark theme adjustments */
+@media (prefers-color-scheme: dark) {
+  .glassCardDefault {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .glassCardPrimary {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .glassCardSecondary {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glassCardAccent {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .paddingDefault {
+    padding: 1rem;
+  }
+
+  .paddingLarge {
+    padding: 1.5rem;
+  }
+
+  .paddingXLarge {
+    padding: 2rem;
+  }
+
+  .glassCardHover:hover {
+    transform: translateY(-1px) scale(1.01) translateZ(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .paddingSmall {
+    padding: 0.5rem;
+  }
+
+  .paddingDefault {
+    padding: 0.75rem;
+  }
+
+  .paddingLarge {
+    padding: 1.25rem;
+  }
+
+  .paddingXLarge {
+    padding: 1.75rem;
+  }
+
+  /* Reduce backdrop blur for performance on mobile */
+  .backdropDefault {
+    backdrop-filter: blur(8px) saturate(160%);
+    -webkit-backdrop-filter: blur(8px) saturate(160%);
+  }
+
+  .backdropHeavy {
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+  }
+}
+
+/* Fallback for browsers without backdrop-filter support */
+@supports not (backdrop-filter: blur(10px)) {
+  .glassCard {
+    background: rgba(255, 255, 255, 0.3) !important;
+  }
+
+  .glassCard::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: -1;
+    border-radius: inherit;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .glassCard {
+      background: rgba(0, 0, 0, 0.4) !important;
+    }
+
+    .glassCard::before {
+      background: rgba(255, 255, 255, 0.05);
+    }
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .glassCard,
+  .glassCard * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .glassCardHover:hover {
+    transform: none !important;
+  }
+
+  .glassCardInteractive::before {
+    transition: none !important;
+  }
+
+  .glowEffect {
+    transition: none !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .glassCard {
+    background: rgba(255, 255, 255, 0.5) !important;
+    border: 2px solid rgba(255, 255, 255, 0.8) !important;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .glassCard {
+      background: rgba(0, 0, 0, 0.7) !important;
+      border: 2px solid rgba(255, 255, 255, 0.9) !important;
+    }
+  }
+}
+
+/* Print styles */
+@media print {
+  .glassCard {
+    background: white !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 0 0 1px #000 !important;
+    break-inside: avoid;
+  }
+
+  .glowEffect,
+  .rippleEffect {
+    display: none !important;
+  }
+}

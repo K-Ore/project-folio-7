@@ -1,0 +1,299 @@
+.animatedLine {
+  position: relative;
+  background: var(--background-color, rgba(255, 255, 255, 0.1));
+  border-radius: var(--border-radius, 2px);
+  overflow: hidden;
+  margin: 0 auto;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.animatedLineInner {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--line-color, rgba(255, 255, 255, 0.6)) 50%, 
+    transparent 100%
+  );
+  animation: lineAnimation var(--animation-duration, 2s) ease-in-out infinite;
+  animation-direction: var(--direction, normal);
+  will-change: transform, opacity;
+}
+
+/* Base animations */
+@keyframes lineAnimation {
+  0% {
+    left: -100%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes lineAnimationReverse {
+  0% {
+    left: 100%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: -100%;
+    opacity: 0;
+  }
+}
+
+@keyframes lineAnimationBidirectional {
+  0% {
+    left: -100%;
+    opacity: 0;
+  }
+  25% {
+    left: 0%;
+    opacity: 1;
+  }
+  75% {
+    left: 0%;
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--line-color, rgba(255, 255, 255, 0.3));
+  }
+  50% {
+    box-shadow: 0 0 20px var(--line-color, rgba(255, 255, 255, 0.6));
+  }
+}
+
+/* Variant styles */
+.animatedLine.fast .animatedLineInner {
+  animation-duration: 1.5s;
+}
+
+.animatedLine.slow .animatedLineInner {
+  animation-duration: 3s;
+}
+
+.animatedLine.smooth .animatedLineInner {
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animatedLine.sharp .animatedLineInner {
+  animation-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Direction variants */
+.animatedLine.reverse .animatedLineInner {
+  animation-name: lineAnimationReverse;
+}
+
+.animatedLine.bidirectional .animatedLineInner {
+  animation-name: lineAnimationBidirectional;
+  animation-duration: calc(var(--animation-duration, 2s) * 1.5);
+}
+
+/* Effect styles */
+.animatedLine.glow {
+  box-shadow: 0 0 10px var(--line-color, rgba(255, 255, 255, 0.3));
+  animation: glow var(--animation-duration, 2s) ease-in-out infinite;
+}
+
+.animatedLine.pulse {
+  animation: pulse calc(var(--animation-duration, 2s) * 1.5) ease-in-out infinite;
+}
+
+.animatedLine.paused .animatedLineInner {
+  animation-play-state: paused;
+}
+
+.animatedLine.solid .animatedLineInner {
+  background: var(--line-color, rgba(255, 255, 255, 0.6));
+}
+
+/* Effect elements */
+.glowEffect {
+  position: absolute;
+  inset: -2px;
+  background: radial-gradient(
+    ellipse at center,
+    var(--line-color, rgba(255, 255, 255, 0.2)) 0%,
+    transparent 70%
+  );
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  animation: glowPulse var(--animation-duration, 2s) ease-in-out infinite;
+}
+
+.pulseEffect {
+  position: absolute;
+  inset: 0;
+  background: var(--background-color, rgba(255, 255, 255, 0.05));
+  border-radius: inherit;
+  pointer-events: none;
+  animation: pulse calc(var(--animation-duration, 2s) * 0.8) ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Hover effects */
+.animatedLine:hover {
+  background: var(--background-color, rgba(255, 255, 255, 0.15));
+}
+
+.animatedLine:hover .animatedLineInner {
+  animation-duration: calc(var(--animation-duration, 2s) * 0.7);
+}
+
+.animatedLine.glow:hover {
+  box-shadow: 0 0 15px var(--line-color, rgba(255, 255, 255, 0.5));
+}
+
+/* Focus states for accessibility */
+.animatedLine:focus-visible {
+  outline: 2px solid var(--line-color, rgba(255, 255, 255, 0.6));
+  outline-offset: 2px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .animatedLine.glow {
+    box-shadow: 0 0 8px var(--line-color, rgba(255, 255, 255, 0.3));
+  }
+
+  .glowEffect {
+    inset: -1px;
+  }
+}
+
+@media (max-width: 480px) {
+  .animatedLine.fast .animatedLineInner {
+    animation-duration: 1.2s;
+  }
+
+  .animatedLine.slow .animatedLineInner {
+    animation-duration: 2.5s;
+  }
+
+  .animatedLine.glow {
+    box-shadow: 0 0 5px var(--line-color, rgba(255, 255, 255, 0.2));
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .animatedLine,
+  .animatedLineInner,
+  .glowEffect,
+  .pulseEffect {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .animatedLine {
+    background: var(--line-color, rgba(255, 255, 255, 0.6));
+  }
+
+  .animatedLineInner {
+    position: static;
+    opacity: 0.8;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .animatedLine {
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+  }
+
+  .animatedLineInner {
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      #ffffff 50%, 
+      transparent 100%
+    );
+  }
+}
+
+/* Dark theme adjustments */
+@media (prefers-color-scheme: dark) {
+  .animatedLine {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* Light theme adjustments */
+@media (prefers-color-scheme: light) {
+  .animatedLine {
+    background: rgba(0, 0, 0, 0.08);
+  }
+
+  .animatedLineInner {
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      rgba(0, 0, 0, 0.6) 50%, 
+      transparent 100%
+    );
+  }
+}
+
+/* Print styles */
+@media print {
+  .animatedLine,
+  .animatedLineInner,
+  .glowEffect,
+  .pulseEffect {
+    animation: none !important;
+    background: #000 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Performance optimizations */
+.animatedLine {
+  contain: layout style;
+}
+
+.animatedLineInner {
+  contain: layout;
+}
